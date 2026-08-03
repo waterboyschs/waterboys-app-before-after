@@ -1,94 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Water Boys">
+<meta name="theme-color" content="#0a1f3c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Water Boys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --blue:#1a6fb5;
+  --blue-dark:#0a1f3c;
+  --blue-mid:#1254a0;
+  --accent:#38b6ff;
+  --surface:#f4f7fb;
+  --card:#fff;
+  --border:#dde3ed;
+  --text:#0a1f3c;
+  --muted:#5a6e8a;
+  --danger:#d63e3e;
+  --success:#1e9e5a;
+  --radius:14px;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+}
+body{font-family:'Barlow',sans-serif;background:var(--surface);color:var(--text);min-height:100dvh;overflow-x:hidden}
 
-<h2 class="sr-only">Water Boys before and after photo generator — upload two photos to create a side-by-side comparison image</h2>
+/* NAV */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:var(--blue-dark);
+  padding:calc(var(--safe-top) + 12px) 16px 12px;
+  display:flex;align-items:center;gap:10px;
+}
+.topbar-logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:#fff;letter-spacing:0.02em;line-height:1}
+.topbar-sub{font-size:11px;color:var(--accent);font-weight:500;letter-spacing:0.08em;text-transform:uppercase}
+.topbar-drop{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;color:#fff;font-size:16px;margin-left:auto}
 
-<div style="padding:1rem 0; max-width:600px">
+/* TABS */
+.tabs{display:flex;background:var(--blue-dark);padding:0 16px 0;border-bottom:2px solid rgba(255,255,255,0.08)}
+.tab{flex:1;text-align:center;padding:10px 4px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.45);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.15s;letter-spacing:0.03em}
+.tab.active{color:#fff;border-bottom-color:var(--accent)}
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
-    <div>
-      <p style="font-size:12px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Before</p>
-      <div id="box-b" onclick="document.getElementById('inp-b').click()" style="border:1.5px dashed var(--border-strong);border-radius:12px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;background:var(--surface-1)">
-        <i class="ti ti-photo-up" style="font-size:28px;color:var(--text-muted)" aria-hidden="true"></i>
-        <span style="font-size:12px;color:var(--text-muted);margin-top:6px">Tap to upload</span>
-      </div>
-      <input id="inp-b" type="file" accept="image/*" style="display:none">
-    </div>
-    <div>
-      <p style="font-size:12px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">After</p>
-      <div id="box-a" onclick="document.getElementById('inp-a').click()" style="border:1.5px dashed var(--border-strong);border-radius:12px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;background:var(--surface-1)">
-        <i class="ti ti-photo-up" style="font-size:28px;color:var(--text-muted)" aria-hidden="true"></i>
-        <span style="font-size:12px;color:var(--text-muted);margin-top:6px">Tap to upload</span>
-      </div>
-      <input id="inp-a" type="file" accept="image/*" style="display:none">
-    </div>
-  </div>
+/* SCREENS */
+.screen{display:none;padding:16px;padding-bottom:calc(var(--safe-bottom) + 80px)}
+.screen.active{display:block}
 
-  <div style="margin-bottom:14px">
-    <p style="font-size:12px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Divider</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:6px 12px;border-radius:8px;border:0.5px solid var(--border-strong);background:var(--surface-2)"><input type="radio" name="div" value="#ffffff" checked> White</label>
-      <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:6px 12px;border-radius:8px;border:0.5px solid var(--border-strong);background:var(--surface-2)"><input type="radio" name="div" value="#000000"> Black</label>
-      <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:6px 12px;border-radius:8px;border:0.5px solid var(--border-strong);background:var(--surface-2)"><input type="radio" name="div" value="#1a6fb5"> Blue</label>
-      <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:6px 12px;border-radius:8px;border:0.5px solid var(--border-strong);background:var(--surface-2)"><input type="radio" name="div" value="none"> None</label>
-    </div>
-  </div>
+/* JOBS LIST */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--blue-dark);letter-spacing:0.02em}
+.btn-primary{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;display:inline-flex;align-items:center;gap:6px;transition:background 0.15s}
+.btn-primary:active{background:var(--blue-mid)}
+.btn-sm{padding:7px 14px;font-size:13px}
+.btn-ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue);border-radius:10px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif}
+.btn-danger{background:var(--danger);color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif}
 
-  <button onclick="generate()" style="width:100%;padding:11px;font-size:14px;font-weight:500;cursor:pointer;border-radius:8px;margin-bottom:14px">
-    <i class="ti ti-wand" style="font-size:15px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>Generate image
-  </button>
+.job-card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:box-shadow 0.15s;display:flex;align-items:center;gap:12px}
+.job-card:active{box-shadow:0 0 0 3px rgba(26,111,181,0.15)}
+.job-avatar{width:44px;height:44px;border-radius:10px;background:var(--blue-dark);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.job-info{flex:1;min-width:0}
+.job-name{font-weight:600;font-size:15px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.job-count{font-size:12px;color:var(--blue);font-weight:600;background:rgba(26,111,181,0.1);padding:3px 8px;border-radius:20px;white-space:nowrap}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:0.3}
+.empty-text{font-size:15px}
 
-  <canvas id="cv" style="display:none;width:100%;border-radius:10px;border:0.5px solid var(--border)"></canvas>
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border-radius:20px 20px 0 0;padding:20px 20px calc(var(--safe-bottom) + 20px);width:100%;max-height:90dvh;overflow-y:auto}
+.modal-handle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;margin-bottom:16px}
+.form-group{margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px;letter-spacing:0.04em;text-transform:uppercase}
+input[type=text],input[type=date],select{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-size:15px;font-family:'Barlow',sans-serif;color:var(--text);background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--blue)}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.modal-actions .btn-primary{flex:1;justify-content:center}
 
-  <div id="dl-row" style="display:none;text-align:center;margin-top:10px">
-    <a id="dl" download="waterboys-before-after.jpg" style="font-size:13px;color:var(--text-accent);text-decoration:none;font-weight:500">
-      <i class="ti ti-download" style="font-size:15px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>Download image
-    </a>
+/* JOB DETAIL */
+.back-btn{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--blue);background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px;font-family:'Barlow',sans-serif}
+.job-detail-header{background:var(--blue-dark);border-radius:var(--radius);padding:16px;margin-bottom:16px;color:#fff}
+.job-detail-name{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:700}
+.job-detail-date{font-size:13px;color:var(--accent);margin-top:2px}
+.job-detail-actions{display:flex;gap:8px;margin-top:12px}
+
+/* PAIRS GRID */
+.pairs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.pair-card{background:var(--card);border-radius:12px;border:1px solid var(--border);overflow:hidden;cursor:pointer;position:relative}
+.pair-card.selected{border:2.5px solid var(--blue)}
+.pair-imgs{display:flex;height:100px}
+.pair-imgs img{width:50%;height:100%;object-fit:cover;display:block}
+.pair-divider{width:2px;background:var(--blue-dark);flex-shrink:0}
+.pair-label{padding:8px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0.03em}
+.pair-check{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--blue);display:none;align-items:center;justify-content:center}
+.pair-card.selected .pair-check{display:flex}
+.pair-check svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.5}
+.add-pair-btn{background:var(--surface);border:1.5px dashed var(--border);border-radius:12px;height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:13px;font-weight:500;gap:6px;font-family:'Barlow',sans-serif}
+.add-pair-icon{font-size:28px;opacity:0.5}
+
+/* GENERATOR */
+.gen-section{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:16px;margin-bottom:14px}
+.gen-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;margin-bottom:12px;color:var(--blue-dark)}
+.upload-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upload-box{border:1.5px dashed var(--border);border-radius:10px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;background:var(--surface)}
+.upload-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.upload-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:5px}
+.upload-icon{font-size:26px;opacity:0.35;position:relative;z-index:1}
+.upload-hint{font-size:11px;color:var(--muted);margin-top:4px;position:relative;z-index:1}
+.divider-opts{display:flex;gap:8px;flex-wrap:wrap}
+.divider-opt{display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:6px 10px;border-radius:8px;border:1.5px solid var(--border);background:#fff;font-family:'Barlow',sans-serif;font-weight:500}
+.divider-opt input{accent-color:var(--blue)}
+canvas#genCanvas{display:none;width:100%;border-radius:10px;margin-top:12px}
+.gen-result-actions{display:flex;gap:8px;margin-top:10px}
+
+/* SELECT BAR */
+.select-bar{position:fixed;bottom:0;left:0;right:0;background:var(--blue-dark);padding:12px 16px calc(var(--safe-bottom) + 12px);display:none;align-items:center;gap:10px;z-index:150}
+.select-bar.visible{display:flex}
+.select-count{color:#fff;font-size:14px;font-weight:600;flex:1}
+.select-actions{display:flex;gap:8px}
+
+/* FLOATING ADD */
+.fab{position:fixed;bottom:calc(var(--safe-bottom) + 20px);right:20px;width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;border:none;font-size:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(26,111,181,0.4);z-index:100;transition:transform 0.15s}
+.fab:active{transform:scale(0.94)}
+
+/* TOAST */
+.toast{position:fixed;top:calc(var(--safe-top) + 70px);left:50%;transform:translateX(-50%) translateY(-20px);background:var(--blue-dark);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;transition:all 0.25s;z-index:300;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.chevron{font-size:18px;color:var(--border)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="topbar-logo">💧 Water Boys</div>
+    <div class="topbar-sub">Pressure Washing · Window Cleaning</div>
   </div>
 </div>
 
-<script>
-let bImg=null, aImg=null;
+<div class="tabs">
+  <div class="tab active" onclick="showTab('jobs')">Jobs</div>
+  <div class="tab" onclick="showTab('generator')">Generator</div>
+</div>
 
-function setup(inputId, boxId, slot){
-  document.getElementById(inputId).addEventListener('change', e=>{
-    const file=e.target.files[0]; if(!file) return;
-    const reader=new FileReader();
-    reader.onload=ev=>{
-      const img=new Image();
-      img.onload=()=>{
-        if(slot==='b') bImg=img; else aImg=img;
-        const box=document.getElementById(boxId);
-        box.innerHTML='';
-        const im=document.createElement('img');
-        im.src=ev.target.result;
+<!-- JOBS SCREEN -->
+<div class="screen active" id="screen-jobs">
+  <div class="section-header" style="margin-top:4px">
+    <div class="section-title">Your Jobs</div>
+    <button class="btn-primary btn-sm" onclick="openNewJob()">+ New Job</button>
+  </div>
+  <div id="jobs-list"></div>
+  <div class="empty-state" id="jobs-empty" style="display:none">
+    <div class="empty-icon">📋</div>
+    <div class="empty-text">No jobs yet.<br>Tap <strong>+ New Job</strong> to get started.</div>
+  </div>
+</div>
+
+<!-- JOB DETAIL SCREEN -->
+<div class="screen" id="screen-detail">
+  <button class="back-btn" onclick="showJobs()">← All Jobs</button>
+  <div class="job-detail-header" id="detail-header"></div>
+
+  <div class="section-header">
+    <div class="section-title">Before & Afters</div>
+    <button class="btn-ghost" id="select-btn" onclick="toggleSelect()">Select</button>
+  </div>
+
+  <div class="pairs-grid" id="pairs-grid"></div>
+
+  <div class="add-pair-btn" onclick="showTab('generator',true)">
+    <div class="add-pair-icon">📷</div>
+    <span>Add before & after</span>
+  </div>
+</div>
+
+<!-- GENERATOR SCREEN -->
+<div class="screen" id="screen-generator">
+  <div class="section-title" style="margin-bottom:14px">Create Before & After</div>
+
+  <div class="gen-section">
+    <div class="gen-title">Assign to job</div>
+    <div class="form-group" style="margin:0">
+      <select id="gen-job-select">
+        <option value="">— Select a job —</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="gen-section">
+    <div class="gen-title">Photos</div>
+    <div class="upload-row">
+      <div>
+        <span class="upload-label">Before</span>
+        <div class="upload-box" id="before-box" onclick="document.getElementById('before-file').click()">
+          <div class="upload-icon">📷</div>
+          <div class="upload-hint">Tap to upload</div>
+        </div>
+        <input type="file" id="before-file" accept="image/*" style="display:none">
+      </div>
+      <div>
+        <span class="upload-label">After</span>
+        <div class="upload-box" id="after-box" onclick="document.getElementById('after-file').click()">
+          <div class="upload-icon">✨</div>
+          <div class="upload-hint">Tap to upload</div>
+        </div>
+        <input type="file" id="after-file" accept="image/*" style="display:none">
+      </div>
+    </div>
+  </div>
+
+  <div class="gen-section">
+    <div class="gen-title">Divider</div>
+    <div class="divider-opts">
+      <label class="divider-opt"><input type="radio" name="div" value="#ffffff" checked> White</label>
+      <label class="divider-opt"><input type="radio" name="div" value="#000000"> Black</label>
+      <label class="divider-opt"><input type="radio" name="div" value="#1a6fb5"> Blue</label>
+      <label class="divider-opt"><input type="radio" name="div" value="none"> None</label>
+    </div>
+  </div>
+
+  <button class="btn-primary" style="width:100%;justify-content:center;padding:13px" onclick="generateImage()">
+    ✦ Generate Image
+  </button>
+
+  <canvas id="genCanvas"></canvas>
+  <div class="gen-result-actions" id="gen-actions" style="display:none">
+    <button class="btn-primary" style="flex:1;justify-content:center" onclick="downloadGen()">⬇ Save to Camera Roll</button>
+    <button class="btn-ghost" onclick="saveToJob()">Save to Job</button>
+  </div>
+</div>
+
+<!-- NEW JOB MODAL -->
+<div class="modal-overlay" id="new-job-modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">New Job</div>
+    <div class="form-group">
+      <label>Customer name</label>
+      <input type="text" id="nj-name" placeholder="e.g. Smith, Johnson...">
+    </div>
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date" id="nj-date">
+    </div>
+    <div class="form-group">
+      <label>Service (optional)</label>
+      <select id="nj-service">
+        <option value="">Select service...</option>
+        <option>Pressure Washing</option>
+        <option>Soft Washing</option>
+        <option>Window Cleaning</option>
+        <option>House Wash</option>
+        <option>Driveway Cleaning</option>
+        <option>Roof Cleaning</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeNewJob()">Cancel</button>
+      <button class="btn-primary" onclick="createJob()" style="flex:1;justify-content:center">Create Job</button>
+    </div>
+  </div>
+</div>
+
+<!-- SELECT BAR -->
+<div class="select-bar" id="select-bar">
+  <div class="select-count" id="select-count">0 selected</div>
+  <div class="select-actions">
+    <button class="btn-primary btn-sm" onclick="downloadSelected()">⬇ Save All</button>
+    <button class="btn-primary btn-sm" onclick="shareSelected()">↗ Share</button>
+    <button class="btn-ghost" onclick="cancelSelect()">Done</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- STATE ----
+let jobs = JSON.parse(localStorage.getItem('wb_jobs') || '[]');
+let currentJobId = null;
+let selectMode = false;
+let selectedPairs = new Set();
+let beforeImg = null, afterImg = null;
+let genBlob = null;
+
+function saveJobs() { localStorage.setItem('wb_jobs', JSON.stringify(jobs)); }
+function getJob(id) { return jobs.find(j => j.id === id); }
+function toast(msg, dur=2000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// ---- TABS ----
+function showTab(name, fromDetail) {
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.classList.toggle('active', ['jobs','generator'][i] === name);
+  });
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  if (name === 'jobs') {
+    if (currentJobId && !fromDetail) showDetail(currentJobId);
+    else { document.getElementById('screen-jobs').classList.add('active'); renderJobs(); }
+  } else if (name === 'generator') {
+    document.getElementById('screen-generator').classList.add('active');
+    populateJobSelect();
+    if (currentJobId) document.getElementById('gen-job-select').value = currentJobId;
+  }
+}
+
+function showJobs() {
+  currentJobId = null; selectMode = false; selectedPairs.clear();
+  document.getElementById('select-bar').classList.remove('visible');
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===0));
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-jobs').classList.add('active');
+  renderJobs();
+}
+
+// ---- JOBS ----
+function renderJobs() {
+  const list = document.getElementById('jobs-list');
+  const empty = document.getElementById('jobs-empty');
+  if (!jobs.length) { list.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  list.innerHTML = jobs.slice().reverse().map(j => {
+    const initials = j.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const count = (j.pairs||[]).length;
+    return `<div class="job-card" onclick="showDetail('${j.id}')">
+      <div class="job-avatar">${initials}</div>
+      <div class="job-info">
+        <div class="job-name">${j.name}</div>
+        <div class="job-meta">${j.date}${j.service ? ' · ' + j.service : ''}</div>
+      </div>
+      ${count ? `<div class="job-count">${count} photo${count>1?'s':''}</div>` : ''}
+      <div class="chevron">›</div>
+    </div>`;
+  }).join('');
+}
+
+function openNewJob() {
+  document.getElementById('nj-name').value='';
+  document.getElementById('nj-date').value=new Date().toISOString().slice(0,10);
+  document.getElementById('nj-service').value='';
+  document.getElementById('new-job-modal').classList.add('open');
+  setTimeout(()=>document.getElementById('nj-name').focus(),100);
+}
+function closeNewJob() { document.getElementById('new-job-modal').classList.remove('open'); }
+function closeModal(e) { if(e.target.classList.contains('modal-overlay')) closeNewJob(); }
+
+function createJob() {
+  const name = document.getElementById('nj-name').value.trim();
+  const date = document.getElementById('nj-date').value;
+  const service = document.getElementById('nj-service').value;
+  if (!name) { alert('Please enter a customer name.'); return; }
+  const job = { id: Date.now().toString(), name, date, service, pairs: [] };
+  jobs.push(job);
+  saveJobs();
+  closeNewJob();
+  renderJobs();
+  toast('Job created!');
+}
+
+function populateJobSelect() {
+  const sel = document.getElementById('gen-job-select');
+  sel.innerHTML = '<option value="">— Select a job —</option>' +
+    jobs.slice().reverse().map(j => `<option value="${j.id}">${j.name} · ${j.date}</option>`).join('');
+}
+
+// ---- DETAIL ----
+function showDetail(id) {
+  currentJobId = id;
+  const job = getJob(id);
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-detail').classList.add('active');
+  document.getElementById('detail-header').innerHTML = `
+    <div class="job-detail-name">${job.name}</div>
+    <div class="job-detail-date">${job.date}${job.service?' · '+job.service:''}</div>
+  `;
+  renderPairs();
+  selectMode=false; selectedPairs.clear();
+  document.getElementById('select-bar').classList.remove('visible');
+  document.getElementById('select-btn').textContent='Select';
+}
+
+function renderPairs() {
+  const job = getJob(currentJobId);
+  const grid = document.getElementById('pairs-grid');
+  if (!job.pairs.length) { grid.innerHTML=''; return; }
+  grid.innerHTML = job.pairs.map((p,i) => `
+    <div class="pair-card ${selectedPairs.has(i)?'selected':''}" onclick="pairClick(${i})">
+      <div class="pair-imgs">
+        <img src="${p.before}" alt="before">
+        <div class="pair-divider"></div>
+        <img src="${p.after}" alt="after">
+      </div>
+      <div class="pair-label">Pair ${i+1}</div>
+      <div class="pair-check">
+        <svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg>
+      </div>
+    </div>
+  `).join('');
+}
+
+function pairClick(i) {
+  if (!selectMode) return;
+  if (selectedPairs.has(i)) selectedPairs.delete(i);
+  else selectedPairs.add(i);
+  renderPairs();
+  updateSelectBar();
+}
+
+function toggleSelect() {
+  selectMode = !selectMode;
+  selectedPairs.clear();
+  document.getElementById('select-btn').textContent = selectMode ? 'Cancel' : 'Select';
+  if (selectMode) document.getElementById('select-bar').classList.add('visible');
+  else document.getElementById('select-bar').classList.remove('visible');
+  renderPairs();
+}
+
+function cancelSelect() {
+  selectMode=false; selectedPairs.clear();
+  document.getElementById('select-bar').classList.remove('visible');
+  document.getElementById('select-btn').textContent='Select';
+  renderPairs();
+}
+
+function updateSelectBar() {
+  const n = selectedPairs.size;
+  document.getElementById('select-count').textContent = n + ' selected';
+}
+
+async function downloadSelected() {
+  const job = getJob(currentJobId);
+  const indices = [...selectedPairs];
+  if (!indices.length) { toast('Select at least one image'); return; }
+  for (const i of indices) {
+    const pair = job.pairs[i];
+    await downloadDataUrl(pair.combined || pair.after, `waterboys-${job.name}-pair${i+1}.jpg`);
+    await new Promise(r => setTimeout(r, 300));
+  }
+  toast(`${indices.length} image${indices.length>1?'s':''} saved!`);
+}
+
+async function shareSelected() {
+  const job = getJob(currentJobId);
+  const indices = [...selectedPairs];
+  if (!indices.length) { toast('Select at least one image'); return; }
+  const files = [];
+  for (const i of indices) {
+    const pair = job.pairs[i];
+    const blob = await dataUrlToBlob(pair.combined || pair.after);
+    files.push(new File([blob], `waterboys-${job.name}-pair${i+1}.jpg`, {type:'image/jpeg'}));
+  }
+  if (navigator.share && navigator.canShare && navigator.canShare({files})) {
+    await navigator.share({
+      title: `Water Boys · ${job.name}`,
+      text: `Before & after photos from Water Boys Pressure Washing & Window Cleaning`,
+      files
+    });
+  } else {
+    toast('Sharing not supported on this browser — use Save All instead');
+  }
+}
+
+function dataUrlToBlob(dataUrl) {
+  return fetch(dataUrl).then(r => r.blob());
+}
+
+function downloadDataUrl(dataUrl, filename) {
+  return new Promise(resolve => {
+    const a = document.createElement('a');
+    a.href = dataUrl; a.download = filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(resolve, 200);
+  });
+}
+
+// ---- GENERATOR ----
+function setupUpload(inputId, boxId, slot) {
+  document.getElementById(inputId).addEventListener('change', e => {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        if (slot==='before') beforeImg=img; else afterImg=img;
+        const box = document.getElementById(boxId);
+        box.innerHTML = '';
+        const im = document.createElement('img');
+        im.src = ev.target.result;
         im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
         box.appendChild(im);
       };
-      img.src=ev.target.result;
+      img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   });
 }
-setup('inp-b','box-b','b');
-setup('inp-a','box-a','a');
+setupUpload('before-file','before-box','before');
+setupUpload('after-file','after-box','after');
 
-function generate(){
-  if(!bImg||!aImg){alert('Upload both photos first.');return;}
-  const divColor=document.querySelector('input[name="div"]:checked').value;
-  const divW=divColor==='none'?0:6;
-  const maxH=Math.max(bImg.naturalHeight,aImg.naturalHeight);
-  const bS=maxH/bImg.naturalHeight, aS=maxH/aImg.naturalHeight;
-  const bW=Math.round(bImg.naturalWidth*bS), aW=Math.round(aImg.naturalWidth*aS);
-  const W=bW+aW+divW, H=maxH;
-  const cv=document.getElementById('cv');
-  cv.width=W; cv.height=H; cv.style.display='block';
-  const ctx=cv.getContext('2d');
-  ctx.drawImage(bImg,0,0,bW,H);
-  if(divColor!=='none'&&divW>0){ctx.fillStyle=divColor;ctx.fillRect(bW,0,divW,H);}
-  ctx.drawImage(aImg,bW+divW,0,aW,H);
-  cv.toBlob(blob=>{
-    document.getElementById('dl').href=URL.createObjectURL(blob);
-    document.getElementById('dl-row').style.display='block';
-  },'image/jpeg',0.96);
+function generateImage() {
+  if (!beforeImg || !afterImg) { toast('Upload both photos first'); return; }
+  const divColor = document.querySelector('input[name="div"]:checked').value;
+  const divW = divColor==='none' ? 0 : 6;
+  const maxH = Math.max(beforeImg.naturalHeight, afterImg.naturalHeight);
+  const bS = maxH/beforeImg.naturalHeight, aS = maxH/afterImg.naturalHeight;
+  const bW = Math.round(beforeImg.naturalWidth*bS), aW = Math.round(afterImg.naturalWidth*aS);
+  const W = bW+aW+divW, H = maxH;
+  const canvas = document.getElementById('genCanvas');
+  canvas.width=W; canvas.height=H; canvas.style.display='block';
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(beforeImg, 0, 0, bW, H);
+  if (divColor!=='none' && divW>0) { ctx.fillStyle=divColor; ctx.fillRect(bW,0,divW,H); }
+  ctx.drawImage(afterImg, bW+divW, 0, aW, H);
+  canvas.toBlob(blob => {
+    genBlob = blob;
+    document.getElementById('gen-actions').style.display='flex';
+    toast('Image generated!');
+  }, 'image/jpeg', 0.96);
 }
+
+function downloadGen() {
+  if (!genBlob) return;
+  const url = URL.createObjectURL(genBlob);
+  const a = document.createElement('a');
+  a.href=url; a.download='waterboys-before-after.jpg';
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  toast('Saved to camera roll!');
+}
+
+function saveToJob() {
+  const jobId = document.getElementById('gen-job-select').value;
+  if (!jobId) { toast('Select a job first'); return; }
+  const canvas = document.getElementById('genCanvas');
+  const combined = canvas.toDataURL('image/jpeg', 0.92);
+
+  const bCanvas = document.createElement('canvas');
+  bCanvas.width=beforeImg.naturalWidth; bCanvas.height=beforeImg.naturalHeight;
+  bCanvas.getContext('2d').drawImage(beforeImg,0,0);
+  const beforeData = bCanvas.toDataURL('image/jpeg',0.85);
+
+  const aCanvas = document.createElement('canvas');
+  aCanvas.width=afterImg.naturalWidth; aCanvas.height=afterImg.naturalHeight;
+  aCanvas.getContext('2d').drawImage(afterImg,0,0);
+  const afterData = aCanvas.toDataURL('image/jpeg',0.85);
+
+  const job = getJob(jobId);
+  job.pairs.push({ before: beforeData, after: afterData, combined, created: new Date().toISOString() });
+  saveJobs();
+  currentJobId = jobId;
+  toast('Saved to job!');
+  beforeImg=null; afterImg=null;
+  document.getElementById('before-box').innerHTML='<div class="upload-icon">📷</div><div class="upload-hint">Tap to upload</div>';
+  document.getElementById('after-box').innerHTML='<div class="upload-icon">✨</div><div class="upload-hint">Tap to upload</div>';
+  document.getElementById('genCanvas').style.display='none';
+  document.getElementById('gen-actions').style.display='none';
+  genBlob=null;
+  setTimeout(()=>showDetail(jobId), 600);
+}
+
+// ---- INIT ----
+renderJobs();
 </script>
+</body>
+</html>
 
