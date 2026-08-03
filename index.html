@@ -1,139 +1,94 @@
 
-<h2 class="sr-only">Water Boys Before & After Photo Generator — side by side, no cropping, no border</h2>
+<h2 class="sr-only">Water Boys before and after photo generator — upload two photos to create a side-by-side comparison image</h2>
 
-<div style="padding: 1rem 0;">
+<div style="padding:1rem 0; max-width:600px">
 
-<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem;">
-  <div style="width: 36px; height: 36px; border-radius: 50%; background: #1a6fb5; display: flex; align-items: center; justify-content: center;">
-    <i class="ti ti-droplet" style="font-size:18px; color:#fff;" aria-hidden="true"></i>
-  </div>
-  <div>
-    <p style="font-size: 14px; font-weight: 500; margin: 0; color: var(--color-text-primary);">Water Boys Before & After Generator</p>
-    <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Side by side · no cropping · no border</p>
-  </div>
-</div>
-
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem;">
-  <div>
-    <label style="font-size: 11px; color: var(--color-text-secondary); display: block; margin-bottom: 5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;">Before photo</label>
-    <div id="before-drop" onclick="document.getElementById('before-input').click()" style="border: 1.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-md); height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; background: var(--color-background-secondary);">
-      <i class="ti ti-photo-up" style="font-size: 26px; color: var(--color-text-tertiary);" aria-hidden="true"></i>
-      <span style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 6px;">Tap to upload</span>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+    <div>
+      <p style="font-size:12px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">Before</p>
+      <div id="box-b" onclick="document.getElementById('inp-b').click()" style="border:1.5px dashed var(--border-strong);border-radius:12px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;background:var(--surface-1)">
+        <i class="ti ti-photo-up" style="font-size:28px;color:var(--text-muted)" aria-hidden="true"></i>
+        <span style="font-size:12px;color:var(--text-muted);margin-top:6px">Tap to upload</span>
+      </div>
+      <input id="inp-b" type="file" accept="image/*" style="display:none">
     </div>
-    <input type="file" id="before-input" accept="image/*" style="display:none">
-  </div>
-  <div>
-    <label style="font-size: 11px; color: var(--color-text-secondary); display: block; margin-bottom: 5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;">After photo</label>
-    <div id="after-drop" onclick="document.getElementById('after-input').click()" style="border: 1.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-md); height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; background: var(--color-background-secondary);">
-      <i class="ti ti-photo-up" style="font-size: 26px; color: var(--color-text-tertiary);" aria-hidden="true"></i>
-      <span style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 6px;">Tap to upload</span>
+    <div>
+      <p style="font-size:12px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px">After</p>
+      <div id="box-a" onclick="document.getElementById('inp-a').click()" style="border:1.5px dashed var(--border-strong);border-radius:12px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;position:relative;background:var(--surface-1)">
+        <i class="ti ti-photo-up" style="font-size:28px;color:var(--text-muted)" aria-hidden="true"></i>
+        <span style="font-size:12px;color:var(--text-muted);margin-top:6px">Tap to upload</span>
+      </div>
+      <input id="inp-a" type="file" accept="image/*" style="display:none">
     </div>
-    <input type="file" id="after-input" accept="image/*" style="display:none">
   </div>
-</div>
 
-<div style="margin-bottom: 1rem;">
-  <label style="font-size: 12px; color: var(--color-text-secondary); display: block; margin-bottom: 4px;">Divider color</label>
-  <div style="display: flex; gap: 8px; align-items: center;">
-    <label style="display:flex; align-items:center; gap:4px; font-size:13px; cursor:pointer;"><input type="radio" name="divcolor" value="#ffffff" checked> White</label>
-    <label style="display:flex; align-items:center; gap:4px; font-size:13px; cursor:pointer;"><input type="radio" name="divcolor" value="#000000"> Black</label>
-    <label style="display:flex; align-items:center; gap:4px; font-size:13px; cursor:pointer;"><input type="radio" name="divcolor" value="#1a6fb5"> Blue</label>
-    <label style="display:flex; align-items:center; gap:4px; font-size:13px; cursor:pointer;"><input type="radio" name="divcolor" value="none"> None</label>
+  <div style="margin-bottom:14px">
+    <p style="font-size:12px;font-weight:500;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Divider</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:6px 12px;border-radius:8px;border:0.5px solid var(--border-strong);background:var(--surface-2)"><input type="radio" name="div" value="#ffffff" checked> White</label>
+      <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:6px 12px;border-radius:8px;border:0.5px solid var(--border-strong);background:var(--surface-2)"><input type="radio" name="div" value="#000000"> Black</label>
+      <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:6px 12px;border-radius:8px;border:0.5px solid var(--border-strong);background:var(--surface-2)"><input type="radio" name="div" value="#1a6fb5"> Blue</label>
+      <label style="display:flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;padding:6px 12px;border-radius:8px;border:0.5px solid var(--border-strong);background:var(--surface-2)"><input type="radio" name="div" value="none"> None</label>
+    </div>
   </div>
-</div>
 
-<button onclick="generate()" style="width: 100%; padding: 10px; font-size: 14px; font-weight: 500; background: #1a6fb5; color: #fff; border: none; border-radius: var(--border-radius-md); cursor: pointer; margin-bottom: 1rem;">
-  <i class="ti ti-wand" style="font-size:15px; vertical-align:-2px; margin-right:6px;" aria-hidden="true"></i>Generate image
-</button>
+  <button onclick="generate()" style="width:100%;padding:11px;font-size:14px;font-weight:500;cursor:pointer;border-radius:8px;margin-bottom:14px">
+    <i class="ti ti-wand" style="font-size:15px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>Generate image
+  </button>
 
-<canvas id="preview" style="display:none; width:100%; border-radius: var(--border-radius-md);"></canvas>
+  <canvas id="cv" style="display:none;width:100%;border-radius:10px;border:0.5px solid var(--border)"></canvas>
 
-<div id="dl-row" style="display:none; margin-top: 10px; text-align: center;">
-  <a id="dl-link" download="waterboys-before-after.jpg" style="font-size: 13px; color: #1a6fb5; text-decoration: none; font-weight: 500;">
-    <i class="ti ti-download" style="font-size:15px; vertical-align:-2px; margin-right:4px;" aria-hidden="true"></i>Download image
-  </a>
-</div>
-
+  <div id="dl-row" style="display:none;text-align:center;margin-top:10px">
+    <a id="dl" download="waterboys-before-after.jpg" style="font-size:13px;color:var(--text-accent);text-decoration:none;font-weight:500">
+      <i class="ti ti-download" style="font-size:15px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>Download image
+    </a>
+  </div>
 </div>
 
 <script>
-let beforeImg = null, afterImg = null;
+let bImg=null, aImg=null;
 
-function loadImg(inputId, slot, dropId) {
-  document.getElementById(inputId).addEventListener('change', e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        if (slot === 'before') beforeImg = img;
-        else afterImg = img;
-        showThumb(dropId, ev.target.result);
+function setup(inputId, boxId, slot){
+  document.getElementById(inputId).addEventListener('change', e=>{
+    const file=e.target.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const img=new Image();
+      img.onload=()=>{
+        if(slot==='b') bImg=img; else aImg=img;
+        const box=document.getElementById(boxId);
+        box.innerHTML='';
+        const im=document.createElement('img');
+        im.src=ev.target.result;
+        im.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+        box.appendChild(im);
       };
-      img.src = ev.target.result;
+      img.src=ev.target.result;
     };
     reader.readAsDataURL(file);
   });
 }
+setup('inp-b','box-b','b');
+setup('inp-a','box-a','a');
 
-function showThumb(id, src) {
-  const el = document.getElementById(id);
-  el.innerHTML = '';
-  el.style.padding = '0';
-  el.style.overflow = 'hidden';
-  const i = document.createElement('img');
-  i.src = src;
-  i.style.cssText = 'width:100%;height:140px;object-fit:cover;border-radius:inherit;display:block;';
-  el.appendChild(i);
-}
-
-loadImg('before-input', 'before', 'before-drop');
-loadImg('after-input', 'after', 'after-drop');
-
-function getDividerColor() {
-  const sel = document.querySelector('input[name="divcolor"]:checked');
-  return sel ? sel.value : '#ffffff';
-}
-
-function generate() {
-  if (!beforeImg || !afterImg) {
-    alert('Please upload both a before and after photo first.');
-    return;
-  }
-
-  const divColor = getDividerColor();
-  const divW = divColor === 'none' ? 0 : 6;
-
-  const maxH = Math.max(beforeImg.naturalHeight, afterImg.naturalHeight);
-  const bScale = maxH / beforeImg.naturalHeight;
-  const aScale = maxH / afterImg.naturalHeight;
-  const bW = Math.round(beforeImg.naturalWidth * bScale);
-  const aW = Math.round(afterImg.naturalWidth * aScale);
-
-  const W = bW + aW + divW;
-  const H = maxH;
-
-  const canvas = document.getElementById('preview');
-  canvas.width = W;
-  canvas.height = H;
-  canvas.style.display = 'block';
-
-  const ctx = canvas.getContext('2d');
-
-  ctx.drawImage(beforeImg, 0, 0, bW, H);
-
-  if (divColor !== 'none' && divW > 0) {
-    ctx.fillStyle = divColor;
-    ctx.fillRect(bW, 0, divW, H);
-  }
-
-  ctx.drawImage(afterImg, bW + divW, 0, aW, H);
-
-  canvas.toBlob(blob => {
-    const url = URL.createObjectURL(blob);
-    document.getElementById('dl-link').href = url;
-    document.getElementById('dl-row').style.display = 'block';
-  }, 'image/jpeg', 0.96);
+function generate(){
+  if(!bImg||!aImg){alert('Upload both photos first.');return;}
+  const divColor=document.querySelector('input[name="div"]:checked').value;
+  const divW=divColor==='none'?0:6;
+  const maxH=Math.max(bImg.naturalHeight,aImg.naturalHeight);
+  const bS=maxH/bImg.naturalHeight, aS=maxH/aImg.naturalHeight;
+  const bW=Math.round(bImg.naturalWidth*bS), aW=Math.round(aImg.naturalWidth*aS);
+  const W=bW+aW+divW, H=maxH;
+  const cv=document.getElementById('cv');
+  cv.width=W; cv.height=H; cv.style.display='block';
+  const ctx=cv.getContext('2d');
+  ctx.drawImage(bImg,0,0,bW,H);
+  if(divColor!=='none'&&divW>0){ctx.fillStyle=divColor;ctx.fillRect(bW,0,divW,H);}
+  ctx.drawImage(aImg,bW+divW,0,aW,H);
+  cv.toBlob(blob=>{
+    document.getElementById('dl').href=URL.createObjectURL(blob);
+    document.getElementById('dl-row').style.display='block';
+  },'image/jpeg',0.96);
 }
 </script>
+
