@@ -234,7 +234,7 @@ canvas#genCanvas{display:none;width:100%;border-radius:10px;margin-top:12px}
 
   <canvas id="genCanvas"></canvas>
   <div class="gen-result-actions" id="gen-actions" style="display:none">
-    <button class="btn-primary" style="flex:1;justify-content:center" onclick="downloadGen()">⬇ Save to Camera Roll</button>
+    <button class="btn-primary" style="flex:1;justify-content:center" onclick="downloadGen()">↗ Share / Save to Photos</button>
     <button class="btn-ghost" onclick="saveToJob()">Save to Job</button>
   </div>
 </div>
@@ -443,12 +443,25 @@ async function downloadSelected() {
   const job = getJob(currentJobId);
   const indices = [...selectedPairs];
   if (!indices.length) { toast('Select at least one image'); return; }
+  const files = [];
   for (const i of indices) {
     const pair = job.pairs[i];
-    await downloadDataUrl(pair.combined || pair.after, `waterboys-${job.name}-pair${i+1}.jpg`);
-    await new Promise(r => setTimeout(r, 300));
+    const blob = await dataUrlToBlob(pair.combined || pair.after);
+    files.push(new File([blob], `waterboys-${job.name}-pair${i+1}.jpg`, {type:'image/jpeg'}));
   }
-  toast(`${indices.length} image${indices.length>1?'s':''} saved!`);
+  if (navigator.share && navigator.canShare && navigator.canShare({files})) {
+    try {
+      await navigator.share({files, title:`Water Boys · ${job.name}`});
+      toast('Images shared!');
+    } catch(e) { if(e.name!=='AbortError') toast('Cancelled'); }
+  } else {
+    for (const i of indices) {
+      const pair = job.pairs[i];
+      await downloadDataUrl(pair.combined || pair.after, `waterboys-${job.name}-pair${i+1}.jpg`);
+      await new Promise(r => setTimeout(r, 300));
+    }
+    toast(`${indices.length} image${indices.length>1?'s':''} saved!`);
+  }
 }
 
 async function shareSelected() {
@@ -531,14 +544,24 @@ function generateImage() {
   }, 'image/jpeg', 0.96);
 }
 
-function downloadGen() {
+async function downloadGen() {
   if (!genBlob) return;
+  const file = new File([genBlob], 'waterboys-before-after.jpg', {type:'image/jpeg'});
+  if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
+    try {
+      await navigator.share({files:[file], title:'Water Boys Before & After'});
+      toast('Image shared!');
+    } catch(e) { if(e.name!=='AbortError') fallbackDownload(); }
+  } else { fallbackDownload(); }
+}
+
+function fallbackDownload() {
   const url = URL.createObjectURL(genBlob);
   const a = document.createElement('a');
   a.href=url; a.download='waterboys-before-after.jpg';
   document.body.appendChild(a); a.click();
   document.body.removeChild(a);
-  toast('Saved to camera roll!');
+  toast('Downloaded!');
 }
 
 function saveToJob() {
